@@ -174,10 +174,14 @@ public class GamePanel extends JPanel implements ActionListener {
         if (ball.getY() >= PANEL_HEIGHT - 5) {
             handleGameOver();
         }
-        // Ball with paddle
+        // Ball with paddle - realistic angled bounce
         if (ball.getBounds().intersects(paddle.getBounds())) {
-            ball.setY(paddle.getY() - ball.diameter); // Prevent sticking
-            ball.reverseY();
+            double paddleLeft = paddle.getBounds().getX();
+            double paddleWidth = paddle.getBounds().getWidth();
+            double hitPos = (ball.getCenterX() - paddleLeft) / paddleWidth; // 0=left to 1=right
+            ball.setDy(-Math.abs(ball.getDy()));
+            ball.setDx((hitPos - 0.5) * 6.0); // -3 left to +3 right
+            ball.setY(paddle.getY() - ball.diameter);
             ball.increaseSpeed(0.1);
         }
 
