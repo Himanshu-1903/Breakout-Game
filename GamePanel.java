@@ -15,7 +15,7 @@ public class GamePanel extends JPanel implements ActionListener {
     // --- Constants ---
     static final int PANEL_WIDTH = 800;
     static final int PANEL_HEIGHT = 600;
-    static final int PADDLE_WIDTH = 100;
+    static final int PADDLE_WIDTH = 800;
     static final int PADDLE_HEIGHT = 20;
     static final int BALL_DIAMETER = 20;
     static final int BRICK_ROWS = 5;
