@@ -55,4 +55,20 @@ public class Ball {
         dx *= scale;
         dy *= scale;
     }
+
+    public double getCenterX() {
+        return x + diameter / 2.0;
+    }
+
+    public double getDy() {
+        return dy;
+    }
+
+    public void setDx(double dx) {
+        this.dx = dx;
+    }
+
+    public void setDy(double dy) {
+        this.dy = dy;
+    }
 }
